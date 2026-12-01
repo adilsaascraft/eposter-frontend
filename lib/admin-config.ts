@@ -244,10 +244,8 @@ const CSV_COLUMNS: { header: string; get: (i: Submission) => unknown }[] = [
   { header: "Is Downloaded", get: (i) => (i.isDownloaded ? "Yes" : "No") },
   { header: "Downloaded At", get: (i) => formatDate(i.downloadedAt) },
   { header: "Email Status", get: (i) => i.emailNotification?.status },
-  { header: "WhatsApp Status", get: (i) => i.whatsappNotification?.status },
   { header: "Submitted At", get: (i) => formatDate(i.createdAt) },
   { header: "Updated At", get: (i) => formatDate(i.updatedAt) },
-  { header: "Record ID", get: (i) => i._id },
 ];
 
 function csvCell(value: unknown): string {

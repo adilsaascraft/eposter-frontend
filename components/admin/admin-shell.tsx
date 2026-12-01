@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Sparkles } from "lucide-react";
 
 interface AdminShellProps {
@@ -10,17 +9,6 @@ interface AdminShellProps {
 export function AdminShell({ badge, children }: AdminShellProps) {
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-gradient-to-br from-sky-50 via-white to-indigo-100">
-      <header className="relative w-full overflow-hidden bg-slate-950">
-        <Image
-          src="/banner.webp"
-          alt="46th Annual Conference AROICON 2026 - Beyond Cancer: Stories of Courage"
-          width={1920}
-          height={400}
-          priority
-          sizes="100vw"
-          className="block h-auto max-h-[220px] w-full object-cover object-center sm:max-h-none"
-        />
-      </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-6 sm:px-6 sm:py-9 lg:px-8">
         <div className="mb-7 text-center">
