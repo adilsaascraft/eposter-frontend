@@ -18,4 +18,5 @@ export const SUBMISSION_FORM_DEFAULT_VALUES = {
   abstractNumber: "",
   posterType: "",
   posterTitle: "",
+  presentationDate: "",
 } as const;

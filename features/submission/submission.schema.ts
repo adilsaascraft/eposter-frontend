@@ -3,9 +3,13 @@ import { z } from "zod";
 import { SUBMISSION_FILE_CONFIG } from "./submission.constants";
 
 const requiredString = (message: string, maxLength: number) =>
-  z.string().trim().min(1, message).max(maxLength, `Maximum ${maxLength} characters allowed`);
+  z
+    .string()
+    .trim()
+    .min(1, message)
+    .max(maxLength, `Maximum ${maxLength} characters allowed`);
 
-export const submissionSchema = z.object({
+const submissionSchemaBase = z.object({
   presenterName: requiredString("Presenter name is required", 150),
 
   email: z
@@ -32,12 +36,18 @@ export const submissionSchema = z.object({
 
   posterTitle: requiredString("Title is required", 500),
 
+  // Required only for Faculty Presentation.
+  presentationDate: z.string().default(""),
+
   uploadPoster: z
     .custom<File>(
       (file) => typeof File !== "undefined" && file instanceof File,
       "Please select a PowerPoint file",
     )
-    .refine((file) => file.size > 0, "Please select a valid PowerPoint file")
+    .refine(
+      (file) => file.size > 0,
+      "Please select a valid PowerPoint file",
+    )
     .refine(
       (file) => file.size <= SUBMISSION_FILE_CONFIG.maxSize,
       "File size must not exceed 10 MB",
@@ -60,4 +70,17 @@ export const submissionSchema = z.object({
     ),
 });
 
-export type SubmissionSchemaValues = z.infer<typeof submissionSchema>;
+export const createSubmissionSchema = (
+  kind: "eposter" | "oral" | "faculty",
+) =>
+  submissionSchemaBase.superRefine((values, ctx) => {
+    if (kind === "faculty" && !values.presentationDate?.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["presentationDate"],
+        message: "Presentation date is required",
+      });
+    }
+  });
+
+export type SubmissionSchemaValues = z.infer<typeof submissionSchemaBase>;

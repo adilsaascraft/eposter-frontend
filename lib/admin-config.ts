@@ -20,6 +20,7 @@ export interface Submission {
   abstractNumber: string;
   posterType: string;
   posterTitle: string;
+  presentationDate?: string;
   uploadPoster?: {
     key: string;
     originalName: string;
@@ -238,6 +239,10 @@ const CSV_COLUMNS: { header: string; get: (i: Submission) => unknown }[] = [
   { header: "Abstract Number", get: (i) => i.abstractNumber },
   { header: "Poster Type", get: (i) => i.posterType },
   { header: "Title", get: (i) => i.posterTitle },
+  {
+  header: "Presentation Date",
+  get: (i) => i.presentationDate,
+},
   { header: "File Name", get: (i) => i.uploadPoster?.originalName },
   { header: "File Size (KB)", get: (i) => i.uploadPoster ? Math.round(i.uploadPoster.size / 1024) : "" },
   { header: "File URL", get: (i) => i.uploadPoster?.url },

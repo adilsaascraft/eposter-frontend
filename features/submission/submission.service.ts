@@ -18,6 +18,7 @@ export async function submitSubmission(
   formData.append("abstractNumber", values.abstractNumber.trim());
   formData.append("posterType", values.posterType.trim());
   formData.append("posterTitle", values.posterTitle.trim());
+  formData.append("presentationDate", values.presentationDate.trim());
   formData.append("uploadPoster", values.uploadPoster);
 
   const endpoint = `${API_BASE_URL.replace(/\/+$/, "")}${config.apiEndpoint}`;

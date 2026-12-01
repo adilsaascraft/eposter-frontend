@@ -6,6 +6,7 @@ export interface SubmissionFormValues {
   abstractNumber: string;
   posterType: string;
   posterTitle: string;
+  presentationDate: string;
   uploadPoster: File;
 }
 
@@ -23,6 +24,7 @@ export interface SubmissionResponse {
     presenterName: string;
     abstractNumber: string;
     posterTitle: string;
+    presentationDate: string;
     isPublished: boolean;
     emailNotification: SubmissionNotificationStatus;
     whatsappNotification?: SubmissionNotificationStatus;
