@@ -483,10 +483,29 @@ const completedCount = requiredValues.filter((value) =>
               </>
             )}
           </Button>
-          <p className="mx-auto mt-4 flex max-w-xl items-center justify-center gap-2 text-xs leading-5 text-slate-500">
-            <CheckCircle2 className="size-4 shrink-0 text-teal-700" />
-            Please review your details carefully before submission.
-          </p>
+          <div className="mt-4 space-y-3">
+  <p className="mx-auto flex max-w-xl items-center justify-center gap-2 text-xs leading-5 text-slate-500">
+    <CheckCircle2 className="size-4 shrink-0 text-teal-700" />
+    Please review your details carefully before submission.
+  </p>
+
+  <div className="text-center text-xs leading-5 text-slate-500">
+    <p className="font-medium text-slate-600">
+      For Technical Issues, Please Contact
+    </p>
+
+    <p className="mt-1 font-semibold text-slate-800">
+      Mintu Nath
+    </p>
+
+    <a
+      href="tel:+917331131070"
+      className="font-semibold text-sky-700 underline underline-offset-2 transition-colors hover:text-sky-900"
+    >
+      +91 73311 31070
+    </a>
+  </div>
+</div>
         </div>
       </form>
     </section>
