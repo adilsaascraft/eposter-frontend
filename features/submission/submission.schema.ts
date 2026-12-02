@@ -40,34 +40,34 @@ const submissionSchemaBase = z.object({
   presentationDate: z.string().default(""),
 
   uploadPoster: z
-    .custom<File>(
-      (file) => typeof File !== "undefined" && file instanceof File,
-      "Please select a PowerPoint file",
-    )
-    .refine(
-      (file) => file.size > 0,
-      "Please select a valid PowerPoint file",
-    )
-    .refine(
-      (file) => file.size <= SUBMISSION_FILE_CONFIG.maxSize,
-      "File size must not exceed 10 MB",
-    )
-    .refine(
-      (file) =>
-        SUBMISSION_FILE_CONFIG.allowedExtensions.includes(
-          `.${file.name.split(".").pop()?.toLowerCase()}` as
-            (typeof SUBMISSION_FILE_CONFIG.allowedExtensions)[number],
-        ),
-      "Only PPT and PPTX files are allowed",
-    )
-    .refine(
-      (file) =>
-        !file.type ||
-        SUBMISSION_FILE_CONFIG.allowedMimeTypes.includes(
-          file.type as (typeof SUBMISSION_FILE_CONFIG.allowedMimeTypes)[number],
-        ),
-      "Invalid PowerPoint file format",
-    ),
+  .custom<File>(
+    (file) => typeof File !== "undefined" && file instanceof File,
+    "Please select a PowerPoint file",
+  )
+  .refine(
+    (file) => file.size > 0,
+    "Please select a valid PowerPoint file",
+  )
+  .refine(
+    (file) => file.size <= SUBMISSION_FILE_CONFIG.maxSize,
+    `File size must not exceed ${SUBMISSION_FILE_CONFIG.maxSizeLabel}`,
+  )
+  .refine(
+    (file) =>
+      SUBMISSION_FILE_CONFIG.allowedExtensions.includes(
+        `.${file.name.split(".").pop()?.toLowerCase()}` as
+          (typeof SUBMISSION_FILE_CONFIG.allowedExtensions)[number],
+      ),
+    "Only PPT and PPTX files are allowed",
+  )
+  .refine(
+    (file) =>
+      !file.type ||
+      SUBMISSION_FILE_CONFIG.allowedMimeTypes.includes(
+        file.type as (typeof SUBMISSION_FILE_CONFIG.allowedMimeTypes)[number],
+      ),
+    "Invalid PowerPoint file format",
+  ),
 });
 
 export const createSubmissionSchema = (
