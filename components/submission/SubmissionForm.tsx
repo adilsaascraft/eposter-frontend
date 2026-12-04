@@ -307,9 +307,9 @@ const completedCount = requiredValues.filter((value) =>
           <SelectContent className="pl-3 text-md font-bold">
           
 
-            <SelectItem value="4th December 2026">
+            {/* <SelectItem value="4th December 2026">
               4th December 2026
-            </SelectItem>
+            </SelectItem> */}
 
             <SelectItem value="5th December 2026">
               5th December 2026
