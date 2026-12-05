@@ -122,7 +122,7 @@ export function DownloadListing({ categoryKey }: { categoryKey: CategoryKey }) {
   const typeOptions = useMemo(() => {
     const set = new Set<string>();
     items.forEach((i) => {
-      const t = (i.posterType ?? "").trim();
+      const t = (i.presentationDate ?? "").trim();
       if (t && !isNotAvailable(t)) set.add(t);
     });
     return Array.from(set).sort((a, b) => a.localeCompare(b));
@@ -137,7 +137,7 @@ export function DownloadListing({ categoryKey }: { categoryKey: CategoryKey }) {
 
     return items.filter((i) => {
       if (!filterDisabled && typeFilter !== ALL_TYPES) {
-        if ((i.posterType ?? "").trim() !== typeFilter) return false;
+        if ((i.presentationDate ?? "").trim() !== typeFilter) return false;
       }
 
       if (!q) return true;
@@ -150,6 +150,7 @@ export function DownloadListing({ categoryKey }: { categoryKey: CategoryKey }) {
         i.abstractNumber,
         i.posterTitle,
         i.posterType,
+        i.presentationDate
       ].some((field) => (field ?? "").toLowerCase().includes(q));
     });
   }, [items, search, typeFilter, filterDisabled]);
@@ -495,8 +496,8 @@ export function DownloadListing({ categoryKey }: { categoryKey: CategoryKey }) {
                         icon={UsersRound}
                         wrap="bg-purple-50"
                         color="text-purple-600"
-                        label="Co-Author"
-                        value={item.coAuthor?.trim() || "—"}
+                        label="Presentation Date"
+                        value={item.presentationDate?.trim() || "—"}
                       />
                       <Detail
                         icon={Hash}
