@@ -31,7 +31,7 @@ const submissionOptions = [
       "Submit your Faculty Presentation for AROICON 2026. Complete your submission by uploading your presentation file through the dedicated submission portal.",
     instructions: [
       "Upload your presentation in PPT or PPTX format.",
-      "Maximum file size: 10 MB.",
+      "Maximum file size: 150 MB.",
       "Please use the prescribed presentation template.",
     ],
     href: "/faculty-presentation-submission-form",
@@ -50,7 +50,7 @@ const submissionOptions = [
       "Submit your scientific work as an E-Poster presentation for AROICON 2026.",
     instructions: [
       "Upload your poster in PPT or PPTX format.",
-      "Maximum file size: 10 MB.",
+      "Maximum file size: 150 MB.",
       "Please use the prescribed E-Poster template.",
     ],
     href: "/e-poster-submission-form",
