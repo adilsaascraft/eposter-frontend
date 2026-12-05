@@ -1,6 +1,6 @@
 export const SUBMISSION_FILE_CONFIG = {
-  maxSize: 30 * 1024 * 1024,
-  maxSizeLabel: "30 MB",
+  maxSize: 150 * 1024 * 1024,
+  maxSizeLabel: "150 MB",
   allowedExtensions: [".ppt", ".pptx"],
   allowedMimeTypes: [
     "application/vnd.ms-powerpoint",

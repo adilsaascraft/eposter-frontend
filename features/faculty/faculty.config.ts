@@ -49,7 +49,7 @@ export const FACULTY_CONFIG: SubmissionConfig = {
     titleLabel: "Presentation Title / Topic",
     titlePlaceholder: "Enter the complete title of your Faculty Presentation",
     uploadDescription:
-      "Upload your final PowerPoint presentation in PPT or PPTX format (maximum 30 MB).",
+      "Upload your final PowerPoint presentation in PPT or PPTX format (maximum 150 MB).",
     submitLabel: "Submit Faculty Presentation",
     submittingLabel: "Submitting your Faculty Presentation...",
     supportText:
